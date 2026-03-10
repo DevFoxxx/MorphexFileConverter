@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.fileconverter.fileconverter.HelloController"
+           styleClass="root-pane"
+           stylesheets="@converter.css">
+
+    <!-- Background grid decoration -->
+    <Pane styleClass="bg-grid" mouseTransparent="true"/>
+
+    <VBox alignment="TOP_CENTER" spacing="0" maxWidth="680" styleClass="main-container">
+
+        <!-- ══ HEADER ══ -->
+        <HBox alignment="CENTER_LEFT" styleClass="header-bar" spacing="12">
+            <Label text="⬡" styleClass="logo-icon"/>
+            <VBox spacing="0" HBox.hgrow="ALWAYS">
+                <Label text="FileConverter" styleClass="brand-name"/>
+                <Label text="universal file converter" styleClass="brand-tagline"/>
+            </VBox>
+            <Label text="v1.0" styleClass="version-badge"/>
+        </HBox>
+
+        <!-- ══ HERO TITLE ══ -->
+        <VBox alignment="CENTER" styleClass="hero-section">
+            <Label text="FILE CONVERTER" styleClass="hero-title"/>
+            <Label text="ANY FORMAT. INSTANTLY." styleClass="hero-subtitle"/>
+        </VBox>
+
+        <!-- ══ CONVERSION ROW ══ -->
+        <HBox alignment="CENTER" spacing="16" styleClass="format-row">
+
+            <!-- FROM -->
+            <VBox alignment="CENTER" spacing="6" styleClass="format-card" HBox.hgrow="ALWAYS">
+                <Label text="FROM" styleClass="card-label"/>
+                <ComboBox fx:id="inputFormat" promptText="Select format…"
+                          styleClass="format-combo" maxWidth="Infinity"/>
+                <Label fx:id="inputFormatIcon" text="?" styleClass="format-icon"/>
+            </VBox>
+
+            <!-- Arrow -->
+            <VBox alignment="CENTER" styleClass="arrow-container">
+                <Label text="→" styleClass="arrow-icon"/>
+                <Label text="TO"  styleClass="arrow-label"/>
+            </VBox>
+
+            <!-- TO -->
+            <VBox alignment="CENTER" spacing="6" styleClass="format-card" HBox.hgrow="ALWAYS">
+                <Label text="TO" styleClass="card-label"/>
+                <ComboBox fx:id="outputFormat" promptText="Select format…"
+                          styleClass="format-combo" maxWidth="Infinity"/>
+                <Label fx:id="outputFormatIcon" text="?" styleClass="format-icon"/>
+            </VBox>
+
+        </HBox>
+
+        <!-- ══ UPLOAD ZONE ══ -->
+        <StackPane fx:id="dropZone" styleClass="upload-zone"
+                   onMouseClicked="#onSelectFileClick">
+            <VBox.margin><Insets left="28" right="28" bottom="16"/></VBox.margin>
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="⬆"                   styleClass="upload-icon"/>
+                <Label text="DROP YOUR FILE HERE"  styleClass="upload-title"/>
+                <Label text="or click to browse"   styleClass="upload-hint"/>
+                <Label fx:id="selectedFileName" text="" styleClass="selected-file-name"/>
+            </VBox>
+        </StackPane>
+
+        <!-- ══ FILE INFO BAR ══ -->
+        <HBox fx:id="fileInfoBar" alignment="CENTER_LEFT" spacing="12"
+              styleClass="file-info-bar" visible="false" managed="false">
+            <VBox.margin><Insets left="28" right="28" bottom="8"/></VBox.margin>
+            <Label fx:id="fileTypeLabel" text="?"   styleClass="file-type-badge"/>
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label fx:id="fileNameLabel" text="" styleClass="file-name-text"/>
+                <Label fx:id="fileSizeLabel" text="" styleClass="file-size-text"/>
+            </VBox>
+            <Button text="✕ REMOVE" styleClass="remove-btn"
+                    onAction="#onRemoveFileClick"/>
+        </HBox>
+
+        <!-- ══ PROGRESS ══ -->
+        <VBox fx:id="progressSection" spacing="6" styleClass="progress-section"
+              visible="false" managed="false">
+            <VBox.margin><Insets left="28" right="28" bottom="8"/></VBox.margin>
+            <HBox alignment="CENTER_LEFT">
+                <Label fx:id="progressLabel"  text="CONVERTING…" styleClass="progress-label"
+                       HBox.hgrow="ALWAYS"/>
+                <Label fx:id="progressPercent" text="0%"         styleClass="progress-percent"/>
+            </HBox>
+            <ProgressBar fx:id="conversionProgress" progress="0" maxWidth="Infinity"
+                         styleClass="conversion-progress"/>
+        </VBox>
+
+        <!-- ══ CONVERT BUTTON ══ -->
+        <Button fx:id="convertBtn" text="CONVERT FILE" maxWidth="Infinity"
+                styleClass="convert-btn" onAction="#onConvertClick">
+            <VBox.margin><Insets left="28" right="28" top="8"/></VBox.margin>
+        </Button>
+
+        <!-- ══ STATUS ══ -->
+        <Label fx:id="statusLabel" text="" styleClass="status-label"
+               wrapText="true" maxWidth="Infinity">
+            <VBox.margin><Insets left="28" right="28"/></VBox.margin>
+        </Label>
+
+        <!-- ══ SUPPORTED FORMATS STRIP ══ -->
+        <HBox alignment="CENTER" spacing="8" styleClass="formats-strip">
+            <Label text="PDF"  styleClass="format-tag"/>
+            <Label text="DOCX" styleClass="format-tag"/>
+            <Label text="XLSX" styleClass="format-tag"/>
+            <Label text="TXT"  styleClass="format-tag"/>
+            <Label text="MD"   styleClass="format-tag"/>
+            <Label text="PNG"  styleClass="format-tag"/>
+            <Label text="JPG"  styleClass="format-tag"/>
+            <Label text="WEBP" styleClass="format-tag"/>
+            <Label text="CSV"  styleClass="format-tag"/>
+            <Label text="JSON" styleClass="format-tag"/>
+            <Label text="XML"  styleClass="format-tag"/>
+            <Label text="+"    styleClass="format-tag-more"/>
+        </HBox>
+
+        <!-- ══ FOOTER ══ -->
+        <HBox alignment="CENTER" styleClass="footer-bar">
+            <Label text="MORPHEX © 2025  ·  ALL RIGHTS RESERVED" styleClass="footer-text"/>
+        </HBox>
+
+    </VBox>
+</StackPane>
